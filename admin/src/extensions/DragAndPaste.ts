@@ -35,7 +35,7 @@ export const DragAndPasteExtension = Extension.create({
           const handleDragOver = (event: DragEvent) => {
             if (event.dataTransfer?.types?.includes('Files')) {
               event.preventDefault();
-              event.stopPropagation();
+              //   event.stopPropagation();
               event.dataTransfer.dropEffect = 'copy';
             }
           };
