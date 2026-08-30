@@ -11,6 +11,7 @@ import Highlight from '@tiptap/extension-highlight';
 import { BaseHeadingWithSEOTag } from '../extensions/Heading';
 import { PasteStripper } from '../extensions/PasteStripper';
 import { StrapiImage } from '../extensions/Image';
+import { DragAndPasteExtension } from '../extensions/DragAndPaste';
 import { TiptapPresetConfig, isFeatureEnabled, getFeatureOptions } from '../../../shared/types';
 
 // Helper: converts a preset feature value to StarterKit's expected format
@@ -107,6 +108,7 @@ export function buildExtensions(config: TiptapPresetConfig): Extensions {
   if (isFeatureEnabled(config.mediaLibrary)) {
     const mediaOpts = getFeatureOptions(config.mediaLibrary, {});
     extensions.push(StrapiImage.configure(mediaOpts ?? {}));
+	extensions.push(DragAndPasteExtension); // Drag&Drop + Copy&Paste
   } else {
     extensions.push(StrapiImage.configure({ enableContentCheck: true }));
   }

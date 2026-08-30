@@ -1,5 +1,7 @@
 {
+  "name": "@notum-cz/strapi-plugin-tiptap-editor",
   "version": "1.2.4",
+  "description": "Customizable Tip Tap Editor",
   "keywords": [
     "strapi",
     "plugin",
@@ -7,6 +9,26 @@
     "editor",
     "rich-text",
     "wysiwyg"
+  ],
+  "homepage": "https://github.com/notum-cz/strapi-plugin-tiptap-editor#readme",
+  "bugs": {
+    "url": "https://github.com/notum-cz/strapi-plugin-tiptap-editor/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/notum-cz/strapi-plugin-tiptap-editor.git"
+  },
+  "license": "MIT",
+  "author": "Notum Technologies s.r.o. <sales@notum.cz> (https://notum.tech)",
+  "maintainers": [
+    {
+      "name": "Notum Technologies s.r.o.",
+      "email": "sales@notum.cz"
+    },
+    {
+      "name": "Dominik Juriga",
+      "email": "dominik.juriga@notum.cz"
+    }
   ],
   "type": "commonjs",
   "exports": {
@@ -26,6 +48,10 @@
       "default": "./dist/server/index.js"
     }
   },
+  "main": "index.js",
+  "directories": {
+    "test": "tests"
+  },
   "files": [
     "dist"
   ],
@@ -42,12 +68,12 @@
   "dependencies": {
     "@strapi/design-system": "2.2.0",
     "@strapi/icons": "2.2.0",
-    "react-intl": "8.1.3"
+    "react-intl": "7.1.14"
   },
   "devDependencies": {
     "@strapi/sdk-plugin": "6.1.1",
-    "@strapi/strapi": "5.39.0",
-    "@strapi/typescript-utils": "5.39.0",
+    "@strapi/strapi": "5.52.0",
+    "@strapi/typescript-utils": "5.52.0",
     "@tiptap/core": "3.20.1",
     "@tiptap/extension-color": "3.20.1",
     "@tiptap/extension-document": "3.20.1",
@@ -77,33 +103,17 @@
     "vitest": "4.1.0"
   },
   "peerDependencies": {
-    "@strapi/sdk-plugin": "6.1.1",
-    "@strapi/strapi": "5.39.0",
-    "react": "18.3.1",
-    "react-dom": "18.3.1",
-    "react-router-dom": "6.30.3",
-    "styled-components": "6.3.11"
+    "@strapi/sdk-plugin": "^6.1.1",
+    "@strapi/strapi": "^5.52.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.30.3",
+    "styled-components": "^6.3.11"
   },
   "strapi": {
     "kind": "plugin",
     "name": "tiptap-editor",
     "displayName": "Tiptap Editor",
     "description": "Customizable Tip Tap Editor"
-  },
-  "name": "@notum-cz/strapi-plugin-tiptap-editor",
-  "description": "Customizable Tip Tap Editor",
-  "license": "MIT",
-  "author": "Notum Technologies s.r.o. <sales@notum.cz> (https://notum.tech)",
-  "maintainers": [
-    "Notum Technologies s.r.o. <sales@notum.cz>",
-    "Dominik Juriga <dominik.juriga@notum.cz>"
-  ],
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/notum-cz/strapi-plugin-tiptap-editor.git"
-  },
-  "bugs": {
-    "url": "https://github.com/notum-cz/strapi-plugin-tiptap-editor/issues"
-  },
-  "homepage": "https://github.com/notum-cz/strapi-plugin-tiptap-editor#readme"
+  }
 }

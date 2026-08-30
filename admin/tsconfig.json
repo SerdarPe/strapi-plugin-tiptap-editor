@@ -1,8 +1,7 @@
 {
-  "extends": "@strapi/typescript-utils/tsconfigs/admin",
+  "extends": "@strapi/typescript-utils/tsconfigs/admin.json",
   "include": ["./src", "./custom.d.ts"],
   "compilerOptions": {
-    "rootDir": "../",
-    "baseUrl": "."
+    "rootDir": "../"
   }
 }
