@@ -108,7 +108,7 @@ export function buildExtensions(config: TiptapPresetConfig): Extensions {
   if (isFeatureEnabled(config.mediaLibrary)) {
     const mediaOpts = getFeatureOptions(config.mediaLibrary, {});
     extensions.push(StrapiImage.configure(mediaOpts ?? {}));
-	extensions.push(DragAndPasteExtension); // Drag&Drop + Copy&Paste
+    extensions.push(DragAndPasteExtension); // Drag&Drop + Copy&Paste
   } else {
     extensions.push(StrapiImage.configure({ enableContentCheck: true }));
   }

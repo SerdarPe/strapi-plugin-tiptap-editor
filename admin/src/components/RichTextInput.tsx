@@ -17,7 +17,11 @@ import { useTextColor } from '../extensions/TextColor';
 import { useHighlightColor } from '../extensions/HighlightColor';
 import { usePresetConfig } from '../hooks/usePresetConfig';
 import { buildExtensions } from '../utils/buildExtensions';
-import { TiptapPresetConfig, MINIMAL_PRESET_CONFIG, getFeatureOptions } from '../../../shared/types';
+import {
+  TiptapPresetConfig,
+  MINIMAL_PRESET_CONFIG,
+  getFeatureOptions,
+} from '../../../shared/types';
 
 // ─── Inner editor ────────────────────────────────────────────────────────────
 // Mounted only AFTER preset config is resolved, so useEditor receives the
@@ -35,11 +39,15 @@ const InnerEditor = forwardRef<HTMLDivElement, InnerEditorProps>(
       return buildExtensions(config);
     }, [presetName]); // eslint-disable-line react-hooks/exhaustive-deps
 
-    const { editor, field } = useTiptapEditor(props.name, '', extensions);
+    const { editor } = useTiptapEditor(props.name, props.value, props.onChange, '', extensions);
+    const fieldMock = { value: props.value, error: props.error };
 
     const starterKit = useStarterKit(editor, { disabled: props.disabled });
     const headingOptions = getFeatureOptions(config.heading, { levels: [1, 2, 3, 4, 5, 6] });
-    const heading = useHeading(editor, { disabled: props.disabled, levels: headingOptions?.levels });
+    const heading = useHeading(editor, {
+      disabled: props.disabled,
+      levels: headingOptions?.levels,
+    });
     const link = useLink(editor, { disabled: props.disabled });
     const image = useImage(editor, { disabled: props.disabled });
     const script = useScript(editor, { disabled: props.disabled });
@@ -54,7 +62,7 @@ const InnerEditor = forwardRef<HTMLDivElement, InnerEditorProps>(
       <EditorErrorBoundary>
         <BaseTiptapInput
           editor={editor}
-          field={field}
+          field={fieldMock as any}
           {...props}
           ref={forwardedRef}
           noPresetConfigured={!presetName}
@@ -64,27 +72,13 @@ const InnerEditor = forwardRef<HTMLDivElement, InnerEditorProps>(
             {heading.headingTagSelect}
             <Spacer width={8} />
           </FeatureGuard>
-          <FeatureGuard featureValue={config?.bold}>
-            {starterKit.boldButton}
-          </FeatureGuard>
-          <FeatureGuard featureValue={config?.italic}>
-            {starterKit.italicButton}
-          </FeatureGuard>
-          <FeatureGuard featureValue={config?.underline}>
-            {starterKit.underlineButton}
-          </FeatureGuard>
-          <FeatureGuard featureValue={config?.strike}>
-            {starterKit.strikeButton}
-          </FeatureGuard>
-          <FeatureGuard featureValue={config?.superscript}>
-            {script.superscriptButton}
-          </FeatureGuard>
-          <FeatureGuard featureValue={config?.subscript}>
-            {script.subscriptButton}
-          </FeatureGuard>
-          <FeatureGuard featureValue={config?.textColor}>
-            {textColor.textColorButton}
-          </FeatureGuard>
+          <FeatureGuard featureValue={config?.bold}>{starterKit.boldButton}</FeatureGuard>
+          <FeatureGuard featureValue={config?.italic}>{starterKit.italicButton}</FeatureGuard>
+          <FeatureGuard featureValue={config?.underline}>{starterKit.underlineButton}</FeatureGuard>
+          <FeatureGuard featureValue={config?.strike}>{starterKit.strikeButton}</FeatureGuard>
+          <FeatureGuard featureValue={config?.superscript}>{script.superscriptButton}</FeatureGuard>
+          <FeatureGuard featureValue={config?.subscript}>{script.subscriptButton}</FeatureGuard>
+          <FeatureGuard featureValue={config?.textColor}>{textColor.textColorButton}</FeatureGuard>
           <FeatureGuard featureValue={config?.highlightColor}>
             {highlightColor.highlightColorButton}
           </FeatureGuard>
@@ -96,16 +90,10 @@ const InnerEditor = forwardRef<HTMLDivElement, InnerEditorProps>(
             {textAlign.textAlignJustifyButton}
             <Spacer width={8} />
           </FeatureGuard>
-          <FeatureGuard featureValue={config?.bulletList}>
-            {starterKit.bulletButton}
-          </FeatureGuard>
-          <FeatureGuard featureValue={config?.orderedList}>
-            {starterKit.orderedButton}
-          </FeatureGuard>
+          <FeatureGuard featureValue={config?.bulletList}>{starterKit.bulletButton}</FeatureGuard>
+          <FeatureGuard featureValue={config?.orderedList}>{starterKit.orderedButton}</FeatureGuard>
           <Spacer width={8} />
-          <FeatureGuard featureValue={config?.code}>
-            {starterKit.codeButton}
-          </FeatureGuard>
+          <FeatureGuard featureValue={config?.code}>{starterKit.codeButton}</FeatureGuard>
           <FeatureGuard featureValue={config?.blockquote}>
             {starterKit.blockquoteButton}
           </FeatureGuard>
