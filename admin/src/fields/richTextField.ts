@@ -6,7 +6,7 @@ import { ComponentType } from 'react';
 export const richTextField = {
   name: RICH_TEXT_FIELD_NAME,
   pluginId: PLUGIN_ID,
-  type: 'string',
+  type: 'text',
   intlLabel: {
     id: 'tiptap-editor.richText.label',
     defaultMessage: 'Rich Text (Tiptap)',
